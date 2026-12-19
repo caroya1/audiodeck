@@ -1,0 +1,22 @@
+.gradle/
+.kotlin/
+.idea/
+*.iml
+local.properties
+
+build/
+app/build/
+toneapp/build/
+
+keystore/
+keystore.properties
+*.jks
+*.keystore
+
+# Local build/debug artifacts and third-party test installer
+*.log
+phone-window.xml
+shizuku.apk
+
+# Raw device verification screenshots contain third-party UI/personal data and are local-only.
+test-shots/

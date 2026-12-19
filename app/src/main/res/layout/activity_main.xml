@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="18dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="32dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_app_icon_placeholder"
+                android:contentDescription="@null"
+                android:padding="10dp"
+                android:src="@drawable/ic_speaker"
+                android:tint="@color/icon_tint" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/app_name"
+                    android:textColor="@color/text_primary"
+                    android:textSize="25sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="媒体输出与应用音量，一处掌控"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Shizuku status -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_status_warn"
+                android:fontFamily="sans-serif-medium"
+                android:paddingStart="12dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="5dp"
+                android:text="等待 Shizuku 服务"
+                android:textColor="@color/warning"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvStatusDetail"
+                style="@style/BodyMuted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="正在检测 Shizuku 服务与授权状态…" />
+
+            <Button
+                android:id="@+id/btnShizukuAction"
+                style="@style/PrimaryButton"
+                android:layout_width="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="授权 Shizuku" />
+        </LinearLayout>
+
+        <!-- Output devices -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                style="@style/CardTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="媒体输出" />
+
+            <TextView
+                android:id="@+id/tvCurrentOutput"
+                style="@style/BodyMuted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="当前输出：查询中…" />
+
+            <TextView
+                android:id="@+id/tvOutputNotice"
+                style="@style/BodyMuted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/warning"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/llOutputs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/tvEmptyOutputs"
+                style="@style/BodyMuted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="连接 Shizuku 后将在这里列出可切换的媒体输出设备。" />
+
+            <TextView
+                style="@style/BodyMuted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="仅切换媒体声音，不改变通话、铃声和闹钟。手动选择会即时设置本次系统媒体输出偏好，本应用不保存、也不自动重放已选设备；点“系统默认”可清除手动偏好，蓝牙设备断开后需重新选择。" />
+        </LinearLayout>
+
+        <!-- Per-app volumes -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="应用音量" />
+
+                <TextView
+                    android:id="@+id/btnAddApp"
+                    style="@style/SmallAction"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:text="＋ 添加应用" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/BodyMuted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="每个应用单独衰减或静音；100% 恢复播放器默认增益，不额外衰减。" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_inner"
+                android:orientation="vertical"
+                android:paddingStart="14dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="6dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="系统媒体总音量"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tvMasterPercent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="—"
+                        android:textColor="@color/accent"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <SeekBar
+                    android:id="@+id/masterSeek"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="0dp"
+                    android:max="100"
+                    android:progress="0"
+                    android:progressBackgroundTint="@color/surface_variant"
+                    android:progressTint="@color/accent"
+                    android:splitTrack="false"
+                    android:thumbTint="@color/accent" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/llApps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/tvEmptyApps"
+                style="@style/BodyMuted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="暂无应用音量设置。\n正在播放的应用会自动出现在这里；也可以点“添加应用”预先保存音量。" />
+        </LinearLayout>
+
+        <!-- Accessibility extension -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                style="@style/CardTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="音量键快捷面板" />
+
+            <TextView
+                android:id="@+id/tvA11yStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="未开启"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+
+            <TextView
+                style="@style/BodyMuted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="开启后，在解锁亮屏且未通话时，短按一次音量加/减键不会改变音量，而是呼出屏幕正中的「快捷面板」大卡片：系统默认、本机扬声器、听筒与每个已连接的蓝牙耳机等媒体输出，以及“打开声控台”都可直接点选。\n\n卡片会一直保留，直到约 8 秒没有操作、点击卡片之外区域、按返回键，或再次按音量键进入系统音量调节。卡片显示时，任意时刻再按音量键（无需快速双击，或长按）都会关闭卡片并进入系统音量调节；之后继续按会正常加减音量，停止约 3 秒内再按仍直接调节音量，静默超过约 3 秒后再单按则重新呼出卡片。在声控台界面打开期间，音量键始终直接调节系统音量，不呼出快捷面板。\n\n锁屏、熄屏或通话中不拦截音量键：单击就直接由系统调节音量。快捷面板只处理音量键与返回键，不读取屏幕内容、不联网，可随时在系统无障碍设置中关闭。若侧载安装后开关置灰或提示“受限设置”：先到 应用信息 → 右上角菜单 → 允许受限设置，再回来开启。HyperOS 若仍无法显示面板窗口，请为声控台允许“后台弹出界面/显示悬浮窗”并放行自启动。" />
+
+            <Button
+                android:id="@+id/btnOpenAccessibility"
+                style="@style/PrimaryButton"
+                android:layout_width="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="打开无障碍设置" />
+        </LinearLayout>
+
+        <!-- Background keep alive -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="后台常驻自动应用" />
+
+                <Switch
+                    android:id="@+id/swKeepAlive"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:showText="false" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvKeepAliveRuntime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="常驻服务：检查中…"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
+            <TextView
+                style="@style/BodyMuted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="开启后显示低优先级常驻通知，应用被切到后台、划掉最近任务或熄屏时，新播放器仍会自动套用已保存的应用音量。关闭后不保留前台服务。\n\nHyperOS 若清理后台，请把声控台的自启动打开、省电策略设为“无限制”；无 root 时 Shizuku 自身重启后需要手动重新启动。" />
+
+            <Button
+                android:id="@+id/btnBatterySettings"
+                style="@style/SecondaryButton"
+                android:layout_width="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="打开应用信息 / 省电设置" />
+        </LinearLayout>
+
+        <!-- Diagnostics -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                style="@style/CardTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="诊断信息" />
+
+            <TextView
+                android:id="@+id/tvDiagnostics"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="monospace"
+                android:lineSpacingExtra="2dp"
+                android:text="—"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:text="声控台 1.0.0 · 纯原生 Kotlin · 无网络权限"
+            android:textColor="@color/text_tertiary"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>

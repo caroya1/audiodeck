@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">声控台</string>
+    <string name="a11y_service_label">声控台 · 音量键快捷面板</string>
+    <string name="a11y_summary">解锁亮屏且未通话时，单按音量键呼出快捷面板；面板显示时再按音量键直接调节音量</string>
+    <string name="a11y_description">开启后，在解锁亮屏且未通话时，单按一次音量加/减键会被用于呼出居中显示的快捷面板，不改变音量；面板显示时任意时刻再按音量键（无需快速双击）或长按音量键，都会关闭面板并进入原生音量调节，随后继续按也正常加减音量；停止约 3 秒后单按可重新呼出面板。在声控台界面打开期间，音量键直接调节系统音量，不呼出快捷面板。锁屏、熄屏或通话中不拦截音量键，单击直接由系统调节音量。只处理音量键与返回键以控制面板，不读取屏幕内容，不联网。</string>
+    <string name="channel_name">后台自动应用</string>
+    <string name="channel_description">保持每应用音量在后台自动生效</string>
+</resources>
