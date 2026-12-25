@@ -2,6 +2,16 @@
 
 纯原生 Kotlin Android 应用（`com.yxn.audiodeck`，versionName `1.0.0`）：切换媒体输出、按应用独立调音量/静音，并可选在按音量键时呼出居中的「快捷面板」。应用不联网，无本地“记住输出/首选/固定设备”功能。
 
+当前本地工作区：**`E:\AudioDeck`**。公开仓库：https://github.com/caroya1/audiodeck ，使用 [MIT License](LICENSE)。
+
+## 项目文档
+
+- [README.md](README.md)：功能、构建安装、权限隐私、已知限制（本文件）
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)：模块分层、Shizuku/蓝牙 A2DP 桥接、路由状态流、音量键状态机、失败降级
+- [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)：开发环境、Gradle 命令、签名配置、测试矩阵、排障、发布维护
+- [VERIFICATION.md](VERIFICATION.md)：final12 实际构建、单测、lint、真机与 MuMu 验证记录
+- [CHANGELOG.md](CHANGELOG.md)：版本变更历史
+
 ## 当前行为（final12）
 
 ### 媒体输出与多蓝牙耳机
@@ -28,15 +38,17 @@
 
 ## 构建与安装
 
-环境：Windows、Android Studio JBR（`E:\as\jbr`）、Android SDK（`E:\Android\Sdk`，platform 37 / build-tools 36.0.0）、Gradle 9.9.4。
+环境：Windows、Android Studio JBR（本机 `E:\as\jbr`）、Android SDK（本机 `E:\Android\Sdk`，platform 37 / build-tools 36.0.0）、Gradle 9.9.4。项目自带 Gradle Wrapper，可从任意目录/机器构建：
 
 ```powershell
-$env:JAVA_HOME='E:\as\jbr'
-& 'C:\Users\yxn\.gradle\local-dist\gradle-9.9.4\bin\gradle.bat' `
-  :app:testDebugUnitTest :app:assembleDebug :app:lintRelease :app:assembleRelease --no-daemon
+Set-Location E:\AudioDeck
+$env:JAVA_HOME = 'E:\as\jbr'   # 改为你本机 JDK 根目录
+.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug :app:lintRelease :app:assembleRelease --no-daemon
 ```
 
-final12 release（2026-12-20）：
+没有 release 签名时可以只构建 debug 与单测：`.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug --no-daemon`。发布签名配置方式与更多命令见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)。
+
+final12 原始交付包（2026-12-20，已通过真机验证并作为 GitHub `v1.0.0` Release 资产）：
 
 - `app/build/outputs/apk/release/app-release.apk`
 - **211,298 bytes**，SHA-256 `5B491B9FEEC8227F5C652B2C5043EA03F1561DE06C718FD2B35698F55D34F8A0`
@@ -45,11 +57,30 @@ final12 release（2026-12-20）：
 - lintRelease **0 errors / 52 warnings**
 - 发布密钥在项目外，仓库不含 JKS/密码。
 
+迁移到 `E:\AudioDeck` 后（2026-12-25）用项目自带 Wrapper 从新路径执行同一完整任务重新构建通过：`:app:testDebugUnitTest :app:assembleDebug :app:lintRelease :app:assembleRelease`，28 tests / 0 failures，lint 0 errors / 52 warnings，v2 验签通过；新产物为 **211,366 bytes**，SHA-256 `1268A5EE7CB55557C2CA1D6FB766937A01F6A3E3168ED1EB7E76772F46E4280B`（同源码同签名，构建路径/环境变化导致二进制字节与旧交付包不同）。
+
 安装/升级（同签名 release 可覆盖保留 Shizuku 授权与无障碍设置）：
 
 ```powershell
 adb -s <serial> install -r app/build/outputs/apk/release/app-release.apk
 ```
+
+## 工程结构
+
+```text
+AudioDeck/
+├── app/src/main/java/com/yxn/audiodeck/   Kotlin 源码（UI / audio / core / data / service）
+├── app/src/main/res/                       布局、图标、颜色、无障碍与备份配置
+├── app/src/test/java/…/core/               JVM 单元测试（VolumeKeyGate / CoreLogic）
+├── toneapp/                                测试辅助 Tone 生成器（非发布主模块）
+├── docs/                                   架构与开发文档
+├── gradle/wrapper/                         Gradle Wrapper 配置（项目自带）
+├── test-shots/                             本地验收截图（含第三方界面/隐私，仅本地，不随公开仓库发布）
+├── README.md / VERIFICATION.md / CHANGELOG.md / LICENSE
+└── build-*.log                             本地构建日志（Git 忽略）
+```
+
+模块职责、线程模型和关键调用链详见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
 ## 权限与隐私
 
@@ -78,5 +109,5 @@ adb -s <serial> install -r app/build/outputs/apk/release/app-release.apk
 Issue / PR 请描述 Android 版本、ROM、是否 root、Shizuku 版本与复现步骤。不要提交签名密钥、个人截图、设备序列号、真实 MAC 地址或任何令牌。提交前至少运行：
 
 ```powershell
-gradlew.bat :app:testDebugUnitTest :app:assembleDebug
+.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug --no-daemon
 ```

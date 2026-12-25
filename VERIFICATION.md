@@ -1,6 +1,6 @@
 # 声控台验收与验证记录（final12）
 
-最后更新：2026-12-20 01:25（Asia/Shanghai）。本文件只记录当前 final12 及本轮真机实测；旧 final6/final4 的 pin/首选/已选叙述已整体废弃并从交付文档移除。
+最后更新：2026-12-25 21:30（Asia/Shanghai）。2026-12-20 final12 记录保留；2026-12-25 追加工作区迁移到 `E:\AudioDeck` 后的完整重建验证（见第 6 节）。旧 final6/final4 的 pin/首选/已选叙述已整体废弃并从交付文档移除。
 
 > 公开仓库说明：文中提到的 `test-shots/` 原始截图包含第三方 App 界面、头像及设备信息，仅保存在维护者本地验收档案，**不纳入公开仓库**。仓库中的源码、测试与文档不依赖这些图片即可复现构建与单测。
 
@@ -85,3 +85,12 @@
 - 测试期间曾把 active A2DP 切到 Clip2；最终通过 final12 界面切回 **OPPO Enco X4**，`mActiveDevice=…4C:82`，并确认主界面“当前实际输出：OPPO Enco X4 / 当前”。
 - 未改通话/HFP active、蓝牙配对、其他应用设置；测试仅使用媒体 A2DP 切换。
 - 临时 `bt-probe` 研究目录已删除；交付目录仅保留源码、构建日志、APK 与 `test-shots/` 关键截图。
+
+## 6. 迁移到 E 盘后的验证（2026-12-25）
+
+- 迁移：`C:\Users\yxn\Documents\deepseek-harness\default-workspace\AudioDeck` → **`E:\AudioDeck`**；Robocopy exit=1（成功），迁移前/后文件数均为 **1,428**、总字节均为 **115,576,226**；包含 `.git`、Gradle 缓存/构建产物、本地 `test-shots/`、日志与文档。迁移过程中未改动源码。
+- 新位置工具链：使用项目自带 `.\gradlew.bat`（Gradle 9.9.4，华为云镜像下载成功）与 `JAVA_HOME=E:\as\jbr`；Android SDK 仍为 `E:\Android\Sdk`。旧 `C:\Users\yxn\.gradle\local-dist\gradle-9.9.4\bin\gradle.bat` 硬编码已从 README 移除，文档改用可移植 Wrapper 命令。
+- 迁移后完整构建日志 `E:\AudioDeck\build-migration-e.log`：`:app:testDebugUnitTest :app:assembleDebug :app:lintRelease :app:assembleRelease` → **`BUILD SUCCESSFUL in 1m 6s`**，退出码 0；其中 compile/test/assemble/lint/release 均实际执行（非复用旧路径产物）。
+- 测试：`CoreLogicTest` **4** + `VolumeKeyGateTest` **24** = **28 tests / 0 failures / 0 errors**；lintRelease **0 errors / 52 warnings**。
+- 新位置复建 release：**211,366 bytes**，SHA-256 `1268A5EE7CB55557C2CA1D6FB766937A01F6A3E3168ED1EB7E76772F46E4280B`；`apksigner` v2 验证通过，签名 DN 不变（`CN=AudioDeck,…`），外部签名密钥仍正常加载。旧 final12 原始交付包（GitHub `v1.0.0` 资产）为 211,298 bytes / `5B491B9F…34F8A0`；同源码、同签名、同版本重新构建，因构建路径/环境变化导致最终二进制哈希不同，两者均通过测试与签名校验。
+- 文档：新增 `docs/ARCHITECTURE.md`、`docs/DEVELOPMENT.md`、`CHANGELOG.md`；README 更新当前路径 `E:\AudioDeck`、文档索引、工程结构与 Wrapper 构建说明。公开仓库不包含 `test-shots/`、构建日志、本地 SDK 路径、签名密钥或第三方安装包。
